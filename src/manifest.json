@@ -13,7 +13,11 @@
     "128": "icons/128.png"
   },
   "browser_specific_settings": {
-    "gecko": { "id": "switched@nthnbch.github.io" }
+    "gecko": {
+      "id": "switched@nthnbch.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
   },
   "permissions": ["tabs"],
   "background": { "scripts": ["background.js"], "persistent": true },
