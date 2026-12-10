@@ -2,15 +2,23 @@
 
 # switcheD
 
-Jump back to your previous tab with **Cmd+§**: the Ctrl+Tab behavior, on one key.
+Firefox's **Ctrl+Tab** switcher on **Cmd+§**, with the same look and the same behavior.
 Works on Firefox and [Zen Browser](https://zen-browser.app).
+
+## Usage
+
+- **Tap Cmd+§** to jump back to the previous tab. Tap again to return.
+- **Hold Cmd and press § repeatedly** to go through your recent tabs. A panel with previews appears; **release Cmd** to switch.
+- While the panel is open: **Shift+§** or **←** goes back, **→** goes forward, **Esc** cancels, and a click picks a tab.
 
 ## Features
 
-- Switches to the last active tab; press again to go back.
-- Per-window history; closed or moved tabs are skipped.
-- Fallback shortcut **Alt+Q** that also works on pages where content scripts are blocked.
-- No data collected, no network access. Only the `tabs` permission.
+- Most-recently-used order per window, like Firefox's "Ctrl+Tab cycles through tabs in recently used order". Tabs hidden by other extensions or workspaces are skipped.
+- Shows up to 7 previews with thumbnails, favicons and titles.
+- The tab order survives browser restarts and extension updates; tabs that were already open are picked up right away.
+- Works when focus is inside an iframe (embedded editors, videos…).
+- Fallback shortcut **Alt+Q** (a quick switch with no panel) for pages where content scripts are blocked.
+- No data collected, no network access. Thumbnails are kept in memory only.
 
 ## Install
 
@@ -29,7 +37,7 @@ To try it without signing: open `about:debugging#/runtime/this-firefox`, click *
 
 ## Limitations
 
-Firefox blocks extensions on `about:` pages, addons.mozilla.org, the PDF viewer and blank tabs, so Cmd+§ does nothing there. Use **Alt+Q**, which you can rebind in `about:addons` → ⚙ → *Manage Extension Shortcuts*.
+Firefox blocks extensions on `about:` pages, addons.mozilla.org, the PDF viewer and blank tabs, so Cmd+§ does nothing there and those pages show no preview. Use **Alt+Q**, which you can rebind in `about:addons` → ⚙ → *Manage Extension Shortcuts*.
 
 The key is matched as `§` (Swiss/ISO Mac layouts). Other layouts may need a tweak in `src/content.js`.
 

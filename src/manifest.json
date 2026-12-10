@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "switcheD",
-  "version": "1.0.0",
-  "description": "Jump back to your previous tab with Cmd+§. Like Ctrl+Tab, minus the Ctrl.",
+  "version": "1.1.0",
+  "description": "Cmd+§ tab switcher for Firefox and Zen: hold Cmd, tap § to cycle recent tabs with previews, release to switch.",
   "author": "nthnbch",
   "homepage_url": "https://github.com/nthnbch/switcheD",
   "icons": {
@@ -16,21 +16,41 @@
     "gecko": {
       "id": "switched@nthnbch.github.io",
       "strict_min_version": "140.0",
-      "data_collection_permissions": { "required": ["none"] }
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
-  "permissions": ["tabs"],
-  "background": { "scripts": ["background.js"], "persistent": true },
+  "permissions": [
+    "tabs",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_start"
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
     }
   ],
   "commands": {
     "switch-last-tab": {
-      "suggested_key": { "default": "Alt+Q" },
+      "suggested_key": {
+        "default": "Alt+Q"
+      },
       "description": "Switch to the previously active tab"
     }
   }
